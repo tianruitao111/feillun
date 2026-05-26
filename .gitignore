@@ -1,0 +1,9 @@
+node_modules/
+dist/
+frontend-saas/dist/
+mock-server/node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+tsconfig.tsbuildinfo

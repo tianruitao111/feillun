@@ -1,0 +1,14 @@
+{
+  "name": "feillun-mock-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "飞轮 SaaS Mock API — 仅供协作者本地 UI 开发",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}

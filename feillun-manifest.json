@@ -1,0 +1,63 @@
+{
+  "$schema": "./feillun-manifest.schema.json",
+  "version": "1.0.0",
+  "repo": "https://github.com/tianruitao111/feillun",
+  "description": "飞轮对外协作仓库白名单：发布到 feillun / 从 feillun 拉回内部",
+  "publish": {
+    "include": [
+      "frontend-saas/",
+      "docs/",
+      "mock-server/",
+      "COLLABORATOR_RULES.md",
+      "README.md",
+      ".cursor/rules/",
+      "feillun-manifest.json"
+    ],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/.env",
+      "**/.env.local",
+      "**/tsconfig.tsbuildinfo",
+      "**/*.log"
+    ]
+  },
+  "sync_back": {
+    "include": [
+      "frontend-saas/src/pages/**",
+      "frontend-saas/src/components/**",
+      "frontend-saas/src/index.css",
+      "frontend-saas/public/**"
+    ],
+    "semi_frozen": [
+      "frontend-saas/src/App.tsx",
+      "frontend-saas/src/components/Layout.tsx"
+    ],
+    "frozen": [
+      "frontend-saas/src/lib/api.ts",
+      "frontend-saas/src/lib/types.ts",
+      "frontend-saas/src/lib/constants.ts",
+      "frontend-saas/src/lib/tierCapabilities.ts",
+      "frontend-saas/src/lib/generationStream.ts",
+      "frontend-saas/src/lib/runGeneration.ts",
+      "frontend-saas/src/lib/extractApiError.ts",
+      "frontend-saas/src/lib/copyPublishPack.ts",
+      "frontend-saas/src/lib/liveStageLabel.ts",
+      "frontend-saas/src/store/user.ts",
+      "frontend-saas/src/store/workContext.ts",
+      "frontend-saas/vite.config.ts",
+      "frontend-saas/package.json",
+      "frontend-saas/tsconfig.json",
+      "frontend-saas/tailwind.config.ts",
+      "frontend-saas/postcss.config.js",
+      "frontend-saas/src/main.tsx"
+    ],
+    "never_import": [
+      "backend/**",
+      "mock-server/**",
+      "docs/**",
+      "COLLABORATOR_RULES.md",
+      "feillun-manifest.json"
+    ]
+  }
+}

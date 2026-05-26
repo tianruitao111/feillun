@@ -1,0 +1,39 @@
+---
+description: 飞轮 feillun 协作仓库开发铁律 — 禁止改动冻结的核心对接文件
+globs:
+  - frontend-saas/**/*
+alwaysApply: true
+---
+
+# Feillun 协作开发规则（Cursor）
+
+你正在 **对外协作仓库 feillun** 中工作，不是内部 XHS-MATRIX 仓库。
+
+## 必须遵守
+
+1. **只改 UI 层**：`frontend-saas/src/pages/**`、`frontend-saas/src/components/**`（Layout 仅追加导航）、`index.css`
+2. **禁止修改冻结文件**（见 `COLLABORATOR_RULES.md` §1）：
+   - `src/lib/*`、`src/store/*`、`vite.config.ts`、`package.json`、`main.tsx`
+3. **禁止添加** backend、worker、electron、prompt 目录或文件
+4. **API 调用** 只能走现有 `api.ts` 实例，路径前缀 `/api/saas`
+5. **需要新 API 字段** → 在注释中写 `// TODO(甲方): 需要 API 支持 xxx`，不要改 types.ts
+
+## App.tsx 半冻结
+
+- 允许：新增 `<Route path="..." element={...} />`
+- 禁止：删除或修改已有路由 path、改 Layout 包裹结构
+
+## 开发环境
+
+- Mock：`cd mock-server && npm start`（:5000）
+- 前端：`cd frontend-saas && npm run dev`（:3100）
+- 契约：`docs/API.md`
+
+## PR 前自检
+
+- [ ] 未改动冻结文件
+- [ ] 未提交 .env / 密钥
+- [ ] 新页面已在 App.tsx 注册路由（若需要）
+- [ ] 本地 Mock 可跑通主流程
+
+完整规则：`COLLABORATOR_RULES.md`
